@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/aldevtools/AL-Go/9b6bf09231d6acf5a7d667d6857e3054d6ad9348/Actions/.Modules/settings.schema.json",
+  "$schema": "https://raw.githubusercontent.com/aldevtools/AL-Go/b317503155a3f070a50e0346f10ab87a9fe7c43f/Actions/.Modules/settings.schema.json",
   "artifact": "////nextminor",
   "cacheImageName": "",
   "versioningStrategy": 15

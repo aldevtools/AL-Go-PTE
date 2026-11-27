@@ -24,6 +24,10 @@ Previously, `enableExternalRulesets: true` had no effect when `workspaceCompilat
 
 `altool workspace compile` had no equivalent of the classic pipeline's automatic dependency resolution, so a project with a real AppSource dependency (Insight Works, Binary Stream, and similar) failed with `AL1022` the moment it enabled `workspaceCompilation` - the same feature `symbolsSource: nuGet` requires. `CompileApps` now resolves those dependencies itself, by app ID, against `trustedNuGetFeeds` and (unless `trustMicrosoftNuGetFeeds` is `false`) Microsoft's public `AppSourceSymbols` feed - the same feeds and default a Windows-container build already uses, so nothing extra needs configuring.
 
+### New `linuxSqlImage` setting - choose the SQL image for the Linux fast lane
+
+The Linux fast lane can now use a different SQL Server image. Set `linuxSqlImage` to an image reference and AL-Go passes it to bc-linux's `sql_image` input. The default is empty, which keeps bc-linux's own image. Apps that use `OptimizeForTextSearch` need `ghcr.io/aldevtools/msdyn365bc.on.linux/mssql:2022-fts`. The setting only applies when `linuxFastLane` is true.
+
 ### New `linuxFastLane` setting - fast pull request builds on Linux BC
 
 AL-Go can now build a project using the Linux BC fast lane ([aldevtools/MsDyn365Bc.On.Linux](https://github.com/aldevtools/MsDyn365Bc.On.Linux)) instead of the standard Windows container pipeline. Set `linuxFastLane: true` (optionally scoped to specific branches or workflows via [ConditionalSettings](Scenarios/settings.md#conditional)) to compile from source, publish to a Linux BC container, and run AL unit tests entirely on an `ubuntu-latest` runner - no Windows container, and much faster than a full container build. There is no signing, no BCPT tests, no page scripting tests, and no Deliver step on this path. BC version and country are taken from the existing `artifact`/`country` settings, and the AL compiler version is taken from the existing `vsixFile` setting (`default`/`latest`/`preview`, same policy as the Windows pipeline) - no new settings are needed for any of those. See [Scenarios/LinuxFastLane.md](Scenarios/LinuxFastLane.md) for what's in scope and what isn't.
@@ -42,7 +46,7 @@ A project set up to compile without publishing anything (`useCompilerFolder: tru
 
 Both `PullRequestHandler` and `CICD` now run a Linux fast lane job, so `linuxFastLane: true` applies to pull request builds and to regular push/manual-dispatch CI/CD builds alike. `CreateRelease` and every other workflow still ignore `linuxFastLane` - including through a repo- or org-wide default with no per-workflow scoping - `DetermineProjectsToBuild` folds those projects back into the standard Windows build dimension for every workflow except `PullRequestHandler` and `CICD`, so a broad `linuxFastLane` default can no longer make a project vanish from a build.
 
-The Linux fast lane now calls bc-linux at commit `352eb0e3be1123610a51baf56c7e5d8b33341a79` (previously `072a800527ab960f9a7b19432e7db04c25d76e12`). That bc-linux version moves its repository references and new container images to the aldevtools organization (`ghcr.io/aldevtools`). It also fixes `DotNet` and `MediaSet` handling of `TemporaryPath()` and the fr-FR group separator on BC 27 and 28. Repos pick this up with their next "Update AL-Go System Files" run.
+The Linux fast lane now calls bc-linux at commit `85b4e7e2e6222a6b9cbda8e9c91d25f22c396774` (previously `352eb0e3be1123610a51baf56c7e5d8b33341a79`). That bc-linux version prefers the apps from the country artifact over the W1 copies in the platform artifact, so a country project no longer compiles against W1 symbols. It also fixes control add-in registration for apps published from package files, lets Contoso demo data load, and stores the login user name in upper case. Repos pick this up with their next "Update AL-Go System Files" run.
 
 ### Separate test execution from RunPipeline (PREVIEW)
 
