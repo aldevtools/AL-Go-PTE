@@ -30,24 +30,24 @@ jobs:
 
       - name: Initialize the workflow
         id: init
-        uses: aldevtools/AL-Go/Actions/WorkflowInitialize@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/WorkflowInitialize@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
 
       - name: Read settings
-        uses: aldevtools/AL-Go/Actions/ReadSettings@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ReadSettings@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
 
       - name: Determine ArtifactUrl
         id: determineArtifactUrl
-        uses: aldevtools/AL-Go/Actions/DetermineArtifactUrl@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/DetermineArtifactUrl@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
 
       - name: Determine Deployment Environments
         id: DetermineDeploymentEnvironments
-        uses: aldevtools/AL-Go/Actions/DetermineDeploymentEnvironments@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/DetermineDeploymentEnvironments@e8678c3b9a6537357e7907c18c884efcb905d698
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
@@ -60,7 +60,7 @@ jobs:
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       - name: Build Reference Documentation
-        uses: aldevtools/AL-Go/Actions/BuildReferenceDocumentation@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/BuildReferenceDocumentation@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
           artifacts: 'latest'
@@ -78,7 +78,7 @@ jobs:
 
       - name: Finalize the workflow
         if: always()
-        uses: aldevtools/AL-Go/Actions/WorkflowPostProcess@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/WorkflowPostProcess@e8678c3b9a6537357e7907c18c884efcb905d698
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:

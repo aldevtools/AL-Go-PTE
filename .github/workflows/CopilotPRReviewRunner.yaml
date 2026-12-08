@@ -49,7 +49,7 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
 
       - name: Read settings
-        uses: aldevtools/AL-Go/Actions/ReadSettings@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ReadSettings@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: pwsh
           project: ''
@@ -58,7 +58,7 @@ jobs:
 
       - name: Resolve review context
         id: context
-        uses: aldevtools/AL-Go/Actions/ReviewAgent@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ReviewAgent@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: pwsh
           phase: context
@@ -95,21 +95,21 @@ jobs:
           node-version: 24
 
       - name: Setup Copilot CLI
-        uses: aldevtools/AL-Go/Actions/ReviewAgent@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ReviewAgent@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: pwsh
           phase: prepare
 
       - name: Setup BCQuality
         id: setup
-        uses: aldevtools/AL-Go/Actions/SetupBCQuality@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/SetupBCQuality@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: pwsh
           bcqualitySettingsJson: ${{ needs.prepare.outputs.bcqualitySettingsJson }}
           token: ${{ secrets.BCQUALITY_TOKEN }}
 
       - name: Run Copilot PR review
-        uses: aldevtools/AL-Go/Actions/ReviewAgent@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ReviewAgent@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: pwsh
           phase: generate
@@ -173,7 +173,7 @@ jobs:
           path: ${{ github.workspace }}/review-output
 
       - name: Publish Copilot PR review
-        uses: aldevtools/AL-Go/Actions/ReviewAgent@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ReviewAgent@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: pwsh
           phase: post

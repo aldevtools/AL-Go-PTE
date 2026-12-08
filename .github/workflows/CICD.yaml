@@ -51,7 +51,7 @@ jobs:
       trackALAlertsInGitHub: ${{ steps.SetALCodeAnalysisVar.outputs.trackALAlertsInGitHub }}
     steps:
       - name: Dump Workflow Information
-        uses: aldevtools/AL-Go/Actions/DumpWorkflowInfo@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/DumpWorkflowInfo@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
 
@@ -62,13 +62,13 @@ jobs:
 
       - name: Initialize the workflow
         id: init
-        uses: aldevtools/AL-Go/Actions/WorkflowInitialize@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/WorkflowInitialize@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
 
       - name: Read settings
         id: ReadSettings
-        uses: aldevtools/AL-Go/Actions/ReadSettings@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ReadSettings@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
           get: type,powerPlatformSolutionFolder,useGitSubmodules,trackALAlertsInGitHub
@@ -82,7 +82,7 @@ jobs:
       - name: Read submodules token
         id: ReadSubmodulesToken
         if: env.useGitSubmodules != 'false' && env.useGitSubmodules != ''
-        uses: aldevtools/AL-Go/Actions/ReadSecrets@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ReadSecrets@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
           gitHubSecrets: ${{ toJson(secrets) }}
@@ -103,7 +103,7 @@ jobs:
 
       - name: Determine Projects To Build
         id: determineProjectsToBuild
-        uses: aldevtools/AL-Go/Actions/DetermineProjectsToBuild@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/DetermineProjectsToBuild@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
           maxBuildDepth: ${{ env.workflowDepth }}
@@ -130,7 +130,7 @@ jobs:
 
       - name: Determine Delivery Target Secrets
         id: DetermineDeliveryTargetSecrets
-        uses: aldevtools/AL-Go/Actions/DetermineDeliveryTargets@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/DetermineDeliveryTargets@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
           projectsJson: '${{ steps.determineProjectsToBuild.outputs.ProjectsJson }}'
@@ -138,7 +138,7 @@ jobs:
 
       - name: Read secrets
         id: ReadSecrets
-        uses: aldevtools/AL-Go/Actions/ReadSecrets@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ReadSecrets@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
           gitHubSecrets: ${{ toJson(secrets) }}
@@ -146,7 +146,7 @@ jobs:
 
       - name: Determine Delivery Targets
         id: DetermineDeliveryTargets
-        uses: aldevtools/AL-Go/Actions/DetermineDeliveryTargets@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/DetermineDeliveryTargets@e8678c3b9a6537357e7907c18c884efcb905d698
         env:
           Secrets: '${{ steps.ReadSecrets.outputs.Secrets }}'
         with:
@@ -156,7 +156,7 @@ jobs:
 
       - name: Determine Deployment Environments
         id: DetermineDeploymentEnvironments
-        uses: aldevtools/AL-Go/Actions/DetermineDeploymentEnvironments@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/DetermineDeploymentEnvironments@e8678c3b9a6537357e7907c18c884efcb905d698
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
@@ -172,21 +172,21 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Read settings
-        uses: aldevtools/AL-Go/Actions/ReadSettings@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ReadSettings@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
           get: templateUrl
 
       - name: Read secrets
         id: ReadSecrets
-        uses: aldevtools/AL-Go/Actions/ReadSecrets@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ReadSecrets@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
           gitHubSecrets: ${{ toJson(secrets) }}
           getSecrets: 'ghTokenWorkflow'
 
       - name: Check for updates to AL-Go system files
-        uses: aldevtools/AL-Go/Actions/CheckForUpdates@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/CheckForUpdates@e8678c3b9a6537357e7907c18c884efcb905d698
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
@@ -222,9 +222,9 @@ jobs:
       useArtifactCache: true
       needsContext:  ${{ toJson(needs) }}
 
-  # Linux fast lane - projects with the linuxFastLane setting enabled build here instead of in Build above.
-  # No signing, no BCPT/page scripting tests. See Scenarios/LinuxFastLane.md.
   BuildLinux:
+    # Linux fast lane - projects with the linuxFastLane setting enabled build here instead of in Build above.
+    # No signing, no BCPT/page scripting tests. See Scenarios/LinuxFastLane.md.
     needs: [ Initialization ]
     if: (!failure()) && (!cancelled()) && fromJson(needs.Initialization.outputs.buildOrderJson)[0].buildDimensionsLinuxCount > 0
     strategy:
@@ -250,13 +250,13 @@ jobs:
       appVersionBuild: ${{ matrix.linuxAppVersionBuild }}
       appVersionRevision: ${{ matrix.linuxAppVersionRevision }}
 
-  # Re-shapes the plain "bc-linux-build-<suffix>" artifact BuildLinux's compile step
-  # uploaded (Apps/ and TestApps/ subfolders, bc-linux-agnostic naming) into AL-Go's own
-  # Apps/TestApps artifact naming convention, using the same CalculateArtifactNames action
-  # the Windows Build job uses - so Deploy/Deliver can find Linux fast lane apps exactly
-  # the same way they find Build's. Runs on ubuntu-latest (cheap, no BC/AL work here) in
-  # keeping with the Linux fast lane's goal of avoiding Windows-runner cost.
   PublishLinuxArtifacts:
+    # Re-shapes the plain "bc-linux-build-<suffix>" artifact BuildLinux's compile step
+    # uploaded (Apps/ and TestApps/ subfolders, bc-linux-agnostic naming) into AL-Go's own
+    # Apps/TestApps artifact naming convention, using the same CalculateArtifactNames action
+    # the Windows Build job uses - so Deploy/Deliver can find Linux fast lane apps exactly
+    # the same way they find Build's. Runs on ubuntu-latest (cheap, no BC/AL work here) in
+    # keeping with the Linux fast lane's goal of avoiding Windows-runner cost.
     needs: [ Initialization, BuildLinux ]
     if: (!failure()) && (!cancelled()) && fromJson(needs.Initialization.outputs.buildOrderJson)[0].buildDimensionsLinuxCount > 0
     strategy:
@@ -273,7 +273,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Read settings
-        uses: aldevtools/AL-Go/Actions/ReadSettings@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ReadSettings@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: pwsh
 
@@ -289,7 +289,7 @@ jobs:
 
       - name: Calculate Artifact names
         id: calculateArtifactsNames
-        uses: aldevtools/AL-Go/Actions/CalculateArtifactNames@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/CalculateArtifactNames@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: pwsh
           project: ${{ matrix.project }}
@@ -347,12 +347,12 @@ jobs:
       - name: Process AL Code Analysis Logs
         id: ProcessALCodeAnalysisLogs
         if: (success() || failure())
-        uses: aldevtools/AL-Go/Actions/ProcessALCodeAnalysisLogs@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ProcessALCodeAnalysisLogs@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
 
       - name: Upload SARIF file to GitHub
-        uses: github/codeql-action/upload-sarif@24c54180a607b1449ed407dd24f251e4e9147c8d # v4.38.3
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         if: (success() || failure()) && (hashFiles(format('{0}/ErrorLogs/output.sarif.json',github.workspace)) != '')
         with:
           sarif_file: '${{ github.workspace }}/ErrorLogs/output.sarif.json'
@@ -383,13 +383,13 @@ jobs:
           path: '.artifacts'
 
       - name: Read settings
-        uses: aldevtools/AL-Go/Actions/ReadSettings@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ReadSettings@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
 
       - name: Determine ArtifactUrl
         id: determineArtifactUrl
-        uses: aldevtools/AL-Go/Actions/DetermineArtifactUrl@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/DetermineArtifactUrl@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
 
@@ -398,7 +398,7 @@ jobs:
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       - name: Build Reference Documentation
-        uses: aldevtools/AL-Go/Actions/BuildReferenceDocumentation@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/BuildReferenceDocumentation@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
           artifacts: '.artifacts'
@@ -441,7 +441,7 @@ jobs:
           path: '.artifacts'
 
       - name: Read settings
-        uses: aldevtools/AL-Go/Actions/ReadSettings@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ReadSettings@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: ${{ matrix.shell }}
           get: type,powerPlatformSolutionFolder
@@ -455,7 +455,7 @@ jobs:
 
       - name: Read secrets
         id: ReadSecrets
-        uses: aldevtools/AL-Go/Actions/ReadSecrets@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ReadSecrets@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: ${{ matrix.shell }}
           gitHubSecrets: ${{ toJson(secrets) }}
@@ -463,7 +463,7 @@ jobs:
 
       - name: Deploy to Business Central
         id: Deploy
-        uses: aldevtools/AL-Go/Actions/Deploy@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/Deploy@e8678c3b9a6537357e7907c18c884efcb905d698
         env:
           Secrets: '${{ steps.ReadSecrets.outputs.Secrets }}'
         with:
@@ -475,7 +475,7 @@ jobs:
 
       - name: Deploy to Power Platform
         if: env.type == 'PTE' && env.powerPlatformSolutionFolder != ''
-        uses: aldevtools/AL-Go/Actions/DeployPowerPlatform@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/DeployPowerPlatform@e8678c3b9a6537357e7907c18c884efcb905d698
         env:
           Secrets: '${{ steps.ReadSecrets.outputs.Secrets }}'
         with:
@@ -505,20 +505,20 @@ jobs:
           path: '.artifacts'
 
       - name: Read settings
-        uses: aldevtools/AL-Go/Actions/ReadSettings@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ReadSettings@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
 
       - name: Read secrets
         id: ReadSecrets
-        uses: aldevtools/AL-Go/Actions/ReadSecrets@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ReadSecrets@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
           gitHubSecrets: ${{ toJson(secrets) }}
           getSecrets: '${{ matrix.deliveryTarget }}Context'
 
       - name: Deliver
-        uses: aldevtools/AL-Go/Actions/Deliver@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/Deliver@e8678c3b9a6537357e7907c18c884efcb905d698
         env:
           Secrets: '${{ steps.ReadSecrets.outputs.Secrets }}'
         with:
@@ -538,7 +538,7 @@ jobs:
 
       - name: Finalize the workflow
         id: PostProcess
-        uses: aldevtools/AL-Go/Actions/WorkflowPostProcess@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/WorkflowPostProcess@e8678c3b9a6537357e7907c18c884efcb905d698
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:

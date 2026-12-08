@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/aldevtools/AL-Go/11d8df489f279de991d5b5439c4ff11287e05c60/Actions/.Modules/settings.schema.json",
+  "$schema": "https://raw.githubusercontent.com/aldevtools/AL-Go/e8678c3b9a6537357e7907c18c884efcb905d698/Actions/.Modules/settings.schema.json",
   "country": "us",
   "appFolders": [],
   "testFolders": [],

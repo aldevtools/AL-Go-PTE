@@ -42,7 +42,7 @@ jobs:
       telemetryScopeJson: ${{ steps.init.outputs.telemetryScopeJson }}
     steps:
       - name: Dump Workflow Information
-        uses: aldevtools/AL-Go/Actions/DumpWorkflowInfo@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/DumpWorkflowInfo@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
 
@@ -51,19 +51,19 @@ jobs:
 
       - name: Initialize the workflow
         id: init
-        uses: aldevtools/AL-Go/Actions/WorkflowInitialize@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/WorkflowInitialize@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
 
       - name: Read settings
         id: ReadSettings
-        uses: aldevtools/AL-Go/Actions/ReadSettings@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ReadSettings@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
 
       - name: Determine Deployment Environments
         id: DetermineDeploymentEnvironments
-        uses: aldevtools/AL-Go/Actions/DetermineDeploymentEnvironments@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/DetermineDeploymentEnvironments@e8678c3b9a6537357e7907c18c884efcb905d698
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
@@ -82,7 +82,7 @@ jobs:
 
       - name: Read secrets
         id: ReadSecrets
-        uses: aldevtools/AL-Go/Actions/ReadSecrets@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ReadSecrets@e8678c3b9a6537357e7907c18c884efcb905d698
         if: steps.DetermineDeploymentEnvironments.outputs.UnknownEnvironment == 1
         with:
           shell: powershell
@@ -92,7 +92,7 @@ jobs:
       - name: Authenticate
         id: Authenticate
         if: steps.DetermineDeploymentEnvironments.outputs.UnknownEnvironment == 1
-        uses: aldevtools/AL-Go/Actions/Authenticate@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/Authenticate@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: powershell
           secrets: ${{ steps.ReadSecrets.outputs.Secrets }}
@@ -128,21 +128,21 @@ jobs:
           Add-Content -Encoding UTF8 -Path $env:GITHUB_OUTPUT -Value "envName=$envName"
 
       - name: Read settings
-        uses: aldevtools/AL-Go/Actions/ReadSettings@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ReadSettings@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: ${{ matrix.shell }}
           get: type,powerPlatformSolutionFolder
 
       - name: Read secrets
         id: ReadSecrets
-        uses: aldevtools/AL-Go/Actions/ReadSecrets@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/ReadSecrets@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: ${{ matrix.shell }}
           gitHubSecrets: ${{ toJson(secrets) }}
           getSecrets: '${{ steps.envName.outputs.envName }}-AuthContext,${{ steps.envName.outputs.envName }}_AuthContext,AuthContext'
 
       - name: Get Artifacts for deployment
-        uses: aldevtools/AL-Go/Actions/GetArtifactsForDeployment@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/GetArtifactsForDeployment@e8678c3b9a6537357e7907c18c884efcb905d698
         with:
           shell: ${{ matrix.shell }}
           artifactsVersion: ${{ github.event.inputs.appVersion }}
@@ -151,7 +151,7 @@ jobs:
 
       - name: Deploy to Business Central
         id: Deploy
-        uses: aldevtools/AL-Go/Actions/Deploy@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/Deploy@e8678c3b9a6537357e7907c18c884efcb905d698
         env:
           Secrets: '${{ steps.ReadSecrets.outputs.Secrets }}'
         with:
@@ -164,7 +164,7 @@ jobs:
 
       - name: Deploy to Power Platform
         if: env.type == 'PTE' && env.powerPlatformSolutionFolder != ''
-        uses: aldevtools/AL-Go/Actions/DeployPowerPlatform@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/DeployPowerPlatform@e8678c3b9a6537357e7907c18c884efcb905d698
         env:
           Secrets: '${{ steps.ReadSecrets.outputs.Secrets }}'
         with:
@@ -183,7 +183,7 @@ jobs:
 
       - name: Finalize the workflow
         id: PostProcess
-        uses: aldevtools/AL-Go/Actions/WorkflowPostProcess@11d8df489f279de991d5b5439c4ff11287e05c60
+        uses: aldevtools/AL-Go/Actions/WorkflowPostProcess@e8678c3b9a6537357e7907c18c884efcb905d698
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
