@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/aldevtools/AL-Go/b317503155a3f070a50e0346f10ab87a9fe7c43f/Actions/.Modules/settings.schema.json",
+  "$schema": "https://raw.githubusercontent.com/aldevtools/AL-Go/11d8df489f279de991d5b5439c4ff11287e05c60/Actions/.Modules/settings.schema.json",
   "type": "PTE",
   "templateUrl": "https://github.com/aldevtools/AL-Go-PTE@main"
 }

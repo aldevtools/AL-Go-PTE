@@ -30,7 +30,7 @@ jobs:
           lfs: true
 
       - name: Troubleshooting
-        uses: aldevtools/AL-Go/Actions/Troubleshooting@b317503155a3f070a50e0346f10ab87a9fe7c43f
+        uses: aldevtools/AL-Go/Actions/Troubleshooting@11d8df489f279de991d5b5439c4ff11287e05c60
         with:
           shell: powershell
           gitHubSecrets: ${{ toJson(secrets) }}
